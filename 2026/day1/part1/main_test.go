@@ -15,12 +15,12 @@ func TestRun(t *testing.T) {
 		{
 			name:    "Test",
 			testing: true,
-			answer:  "0",
+			answer:  "186276",
 		},
 		{
 			name:    "Quiz",
 			testing: false,
-			answer:  "0",
+			answer:  "43117448",
 		},
 	} {
 		t.Run(c.name, func(t *testing.T) {
