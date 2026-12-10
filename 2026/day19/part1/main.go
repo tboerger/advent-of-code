@@ -8,15 +8,15 @@ import (
 )
 
 func main() {
-	pkg.Start(run)
+	pkg.Start("input.txt", run)
 }
 
-func run(testing bool) string {
+func run(file string, testing bool) string {
 	var (
 		result = 0
 	)
 
-	pkg.Parse(testing, func(rows []string) {
+	pkg.Parse(file, func(rows []string) {
 		for _, row := range rows {
 			slog.Info(row)
 		}

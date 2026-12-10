@@ -5,7 +5,7 @@ import (
 	"os"
 )
 
-func Start(fn func(testing bool) string) {
+func Start(file string, fn func(file string, testing bool) string) {
 	testing := false
 
 	for _, arg := range os.Args[1:] {
@@ -20,5 +20,5 @@ func Start(fn func(testing bool) string) {
 		}
 	}
 
-	slog.Info("finished", "result", fn(testing))
+	slog.Info("finished", "result", fn(file, testing))
 }

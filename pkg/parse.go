@@ -9,16 +9,11 @@ import (
 	"strings"
 )
 
-func Parse(testing bool, f func([]string)) {
+func Parse(file string, f func([]string)) {
 	result := []string{}
 
 	_, source, _, _ := runtime.Caller(1)
-	filename := path.Join(path.Dir(source), "..", "input.txt")
-
-	if testing {
-		filename = path.Join(path.Dir(source), "..", "test.txt")
-	}
-
+	filename := path.Join(path.Dir(source), "..", file)
 	handle, err := os.Open(filename)
 
 	if err != nil {
